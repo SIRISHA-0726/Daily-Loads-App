@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingredients - Cloud Kitchen (Vegan)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #000;
+      color: white;
+      min-height: 100vh;
+    }
+    .logo {
+      margin-top: 20px;
+      width: 150px;
+      height: auto;
+    }
+    .ingredients-container {
+      margin-top: 40px;
+      width: 80%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .ingredient-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(39, 187, 83, 0.3);
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .ingredient-name {
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .quantity-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quantity-buttons button {
+      background-color: #4caf50;
+      color: black;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .quantity-buttons button:hover {
+      background-color: #45a049;
+    }
+    .quantity-display {
+      font-weight: bold;
+      width: 30px;
+      text-align: center;
+    }
+    .price-tag {
+      font-size: 16px;
+      margin-top: 5px;
+      font-weight: bold;
+      color: #f39c12;
+    }
+    .cart-info {
+      margin: 20px 0;
+      font-weight: bold;
+      text-align: center;
+    }
+    .cart-total {
+      margin: 10px 0;
+      font-size: 20px;
+      color: #4caf50;
+    }
+    .process-button {
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      margin: 20px 0;
+      align-self: center;
+    }
+    .process-button:hover {
+      background-color: #09e034;
+    }
+    footer {
+      margin-top: auto;
+      padding: 20px 0;
+    }
+    /* Back Button Styles */
+    .back-button {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 1000;
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 20px;
+      padding: 12px 28px;
+      box-shadow: 0 4px 16px rgba(60,200,120,0.18);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .back-button:hover {
+      box-shadow: 0 8px 32px rgba(60,200,120,0.36);
+      transform: translateY(-2px);
+    }
+    /* Feedback Messages */
+    .cart-feedback, .ingredients-feedback {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(255, 255, 255, 0.9);
+      color: #333;
+      padding: 10px 20px;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 1000;
+    }
+    .cart-feedback.show, .ingredients-feedback.show {
+      display: block;
+    }
+    .icon {
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Back Button -->
+  <button class="back-button" onclick="goBack()">
+    &#8592; Back
+  </button>
+  <div class="cart-feedback" id="cartFeedback"><span class="icon">&#128722;</span><span id="cartFeedbackMsg"></span></div>
+  <div class="ingredients-feedback" id="ingredientsFeedback"><span class="icon">&#129367;</span><span id="ingredientsFeedbackMsg"></span></div>
+  <img src="images/logo.jpg" alt="App Logo" class="logo">
+  <div class="ingredients-container">
+    <div class="ingredient-box">
+      <span class="ingredient-name">Tofu</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Tofu', 3)">-</button>
+        <span class="quantity-display" id="quantity-Tofu">0</span>
+        <button onclick="addToCart('Tofu', 3)">+</button>
+      </div>
+      <span class="price-tag">₹3.00</span>
+    </div>
+    <div class="ingredient-box">
+      <span class="ingredient-name">Chickpeas</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Chickpeas', 2)">-</button>
+        <span class="quantity-display" id="quantity-Chickpeas">0</span>
+        <button onclick="addToCart('Chickpeas', 2)">+</button>
+      </div>
+      <span class="price-tag">₹2.00</span>
+    </div>
+    <div class="ingredient-box">
+      <span class="ingredient-name">Spinach</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Spinach', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Spinach">0</span>
+        <button onclick="addToCart('Spinach', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+    <div class="ingredient-box">
+      <span class="ingredient-name">Tomatoes</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Tomatoes', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Tomatoes">0</span>
+        <button onclick="addToCart('Tomatoes', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+    <div class="ingredient-box">
+      <span class="ingredient-name">Cashew Cream</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Cashew Cream', 2)">-</button>
+        <span class="quantity-display" id="quantity-Cashew Cream">0</span>
+        <button onclick="addToCart('Cashew Cream', 2)">+</button>
+      </div>
+      <span class="price-tag">₹2.00</span>
+    </div>
+    <div class="ingredient-box">
+      <span class="ingredient-name">Nutritional Yeast</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Nutritional Yeast', 2)">-</button>
+        <span class="quantity-display" id="quantity-Nutritional Yeast">0</span>
+        <button onclick="addToCart('Nutritional Yeast', 2)">+</button>
+      </div>
+      <span class="price-tag">₹2.00</span>
+    </div>
+    <div class="ingredient-box">
+      <span class="ingredient-name">Coconut Milk</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Coconut Milk', 2)">-</button>
+        <span class="quantity-display" id="quantity-Coconut Milk">0</span>
+        <button onclick="addToCart('Coconut Milk', 2)">+</button>
+      </div>
+      <span class="price-tag">₹2.00</span>
+    </div>
+    <div class="ingredient-box">
+      <span class="ingredient-name">Bell Peppers</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Bell Peppers', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Bell Peppers">0</span>
+        <button onclick="addToCart('Bell Peppers', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+  </div>
+  <div class="cart-info" id="cartInfo">Your cart is empty.</div>
+  <div class="cart-total" id="cartTotal"></div>
+  <button class="process-button" onclick="processOrder()">Proceed to Checkout</button>
+  <footer>
+    <p>&copy; 2025 Cloud Kitchen. All rights reserved.</p>
+  </footer>
+  <div style="position:fixed;top:24px;right:24px;z-index:1000;background:linear-gradient(90deg,#43e97b 0%,#38f9d7 100%);color:#222;padding:12px 28px;border-radius:50px;font-weight:bold;font-size:20px;box-shadow:0 4px 16px rgba(60,200,120,0.18);display:flex;align-items:center;gap:10px;">
+    <span style="font-size:24px;">&#128722;</span>
+    <span id="cartCount">0</span>
+  </div>
+  <script>
+    // Cart logic with localStorage persistence and correct element IDs
+    function getCart() {
+      return JSON.parse(localStorage.getItem('veganCart') || '{}');
+    }
+    function saveCart(cart) {
+      localStorage.setItem('veganCart', JSON.stringify(cart));
+    }
+    function addToCart(item, price) {
+      let cart = getCart();
+      cart[item] = (cart[item] || 0) + 1;
+      saveCart(cart);
+      updateCartDisplay();
+      showCartFeedback('Cart updated!');
+    }
+    function removeFromCart(item, price) {
+      let cart = getCart();
+      if (cart[item]) {
+        cart[item]--;
+        if (cart[item] === 0) delete cart[item];
+        saveCart(cart);
+        updateCartDisplay();
+        showCartFeedback('Cart updated!');
+      }
+    }
+    function updateCartDisplay() {
+      let cart = getCart();
+      let total = 0;
+      let items = 0;
+      const prices = {
+        'Tofu': 3,
+        'Chickpeas': 2,
+        'Spinach': 1.5,
+        'Tomatoes': 1.5,
+        'Cashew Cream': 2,
+        'Nutritional Yeast': 2,
+        'Coconut Milk': 2,
+        'Bell Peppers': 1.5
+      };
+      for (let item in prices) {
+        let qty = cart[item] || 0;
+        document.getElementById('quantity-' + item).innerText = qty;
+        total += qty * prices[item];
+        items += qty;
+      }
+      document.getElementById('cartInfo').innerText = items ? `You have ${items} item(s) in your cart.` : 'Your cart is empty.';
+      document.getElementById('cartTotal').innerText = items ? `Total: ₹${total.toFixed(2)}` : '';
+    }
+    // Initialize cart display on page load
+    updateCartDisplay();
+
+    function getMakingProcess() {
+      let cart = getCart();
+      const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+      if (totalItems === 0) {
+        showCartFeedback("Your cart is empty! Add some ingredients first.");
+        return;
+      }
+      showCartFeedback("Processing your ingredients. Stay tuned for the making process!");
+      setTimeout(function() {
+        window.location.href = 'makingprocess1vegan.html';
+      }, 1200);
+    }
+
+    function goBack() {
+      window.location.href = '/dlhome';
+    }
+
+    function showCartFeedback(message) {
+      const feedback = document.getElementById('cartFeedback');
+      document.getElementById('cartFeedbackMsg').textContent = message;
+      feedback.classList.add('show');
+      setTimeout(() => {
+        feedback.classList.remove('show');
+      }, 1200);
+    }
+    function showIngredientsFeedback(message) {
+      const feedback = document.getElementById('ingredientsFeedback');
+      document.getElementById('ingredientsFeedbackMsg').textContent = message;
+      feedback.classList.add('show');
+      setTimeout(() => {
+        feedback.classList.remove('show');
+      }, 1200);
+    }
+    function updateCartCount() {
+      let cart = getCart();
+      let count = 0;
+      for (let key in cart) count += cart[key];
+      document.getElementById('cartCount').textContent = count;
+    }
+    // Call on page load and after cart changes
+    updateCartCount();
+    // Patch addToCart and removeFromCart to call updateCartCount
+    const origAddToCart = addToCart;
+    const origRemoveFromCart = removeFromCart;
+    addToCart = function(item, price) {
+      origAddToCart(item, price);
+      updateCartCount();
+    };
+    removeFromCart = function(item, price) {
+      origRemoveFromCart(item, price);
+      updateCartCount();
+    };
+    // Patch process button for trendy feedback and navigation
+    document.querySelectorAll('.process-button').forEach(function(btn) {
+      btn.onclick = function(e) {
+        e.preventDefault();
+        showCartFeedback('Processing your order...');
+        setTimeout(function() {
+          window.location.href = 'makingprocess1vegan.html';
+        }, 1200);
+      };
+    });
+    // Patch ingredients button for trendy feedback and navigation
+    document.querySelectorAll('.ingredients-btn').forEach(function(btn) {
+      btn.onclick = function(e) {
+        e.preventDefault();
+        showIngredientsFeedback('Viewing ingredients...');
+        setTimeout(function() {
+          window.location.href = 'ingredients1vegan.html';
+        }, 1200);
+      };
+    });
+  </script>
+</body>
+</html>

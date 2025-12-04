@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingredients - Cloud Kitchen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #000;
+      color: white;
+      min-height: 100vh;
+    }
+
+    
+    .logo {
+      margin-top: 20px;
+      width: 150px;
+      height: auto;
+    }
+
+    .ingredients-container {
+      margin-top: 40px;
+      width: 80%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .ingredient-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(39, 187, 83, 0.3);
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .ingredient-name {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .quantity-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quantity-buttons button {
+      background-color: #4caf50;
+      color: black;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .quantity-buttons button:hover {
+      background-color: #45a049;
+    }
+
+    .quantity-display {
+      font-weight: bold;
+      width: 30px;
+      text-align: center;
+    }
+
+    .price-tag {
+      font-size: 16px;
+      margin-top: 5px;
+      font-weight: bold;
+      color: #f39c12;
+    }
+
+    .cart-info {
+      margin: 20px 0;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .cart-total {
+      margin: 10px 0;
+      font-size: 20px;
+      color: #4caf50;
+    }
+
+    .process-button {
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      margin: 20px 0;
+      align-self: center;
+    }
+
+    .process-button:hover {
+      background-color: #09e034;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px 0;
+    }
+
+    /* Back button styles */
+    .back-button {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 1000;
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 20px;
+      padding: 12px 28px;
+      box-shadow: 0 4px 16px rgba(60,200,120,0.18);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(60,200,120,0.25);
+    }
+
+    .cart-feedback, .ingredients-feedback {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      z-index: 1000;
+    }
+
+    .cart-feedback {
+      background-color: rgba(76, 175, 80, 0.9);
+      color: white;
+    }
+
+    .ingredients-feedback {
+      background-color: rgba(33, 150, 243, 0.9);
+      color: white;
+    }
+
+    .cart-feedback.show, .ingredients-feedback.show {
+      display: block;
+    }
+
+    .icon {
+      margin-right: 8px;
+    }
+
+    /* Cart badge styles */
+    .cart-badge {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 1000;
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 20px;
+      box-shadow: 0 4px 16px rgba(60, 200, 120, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: box-shadow 0.2s, background 0.2s;
+    }
+
+    .cart-badge span {
+      font-size: 24px;
+    }
+
+    .cart-badge:hover {
+      box-shadow: 0 8px 32px rgba(60,200,120,0.24);
+      background: linear-gradient(90deg, #38f9d7 0%, #43e97b 100%);
+    }
+
+  </style>
+</head>
+<body>
+
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()">
+        &#8592; Back
+    </button>
+    <div class="cart-feedback" id="cartFeedback"><span class="icon">&#128722;</span><span id="cartFeedbackMsg"></span></div>
+    <div class="ingredients-feedback" id="ingredientsFeedback"><span class="icon">&#129367;</span><span id="ingredientsFeedbackMsg"></span></div>
+    <img src="images/logo.jpg" alt="App Logo" class="logo">
+
+  <div class="ingredients-container">
+    <div class="ingredient-box">
+      <span class="ingredient-name">Sweet Corn</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Sweet Corn', 2)">-</button>
+        <span class="quantity-display" id="quantity-Sweet Corn">0</span>
+        <button onclick="addToCart('Sweet Corn', 2)">+</button>
+      </div>
+      <span class="price-tag">₹2.00</span>
+    </div>
+
+    <div class="ingredient-box">
+      <span class="ingredient-name">Potatoes</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Potatoes', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Potatoes">0</span>
+        <button onclick="addToCart('Potatoes', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box">
+        <span class="ingredient-name">Green Chillies</span>
+        <div class="quantity-buttons">
+          <button onclick="removeFromCart('Green Chillies', 1.5)">-</button>
+          <span class="quantity-display" id="quantity-Green Chillies">0</span>
+          <button onclick="addToCart('Green Chillies', 1.5)">+</button>
+        </div>
+        <span class="price-tag">₹1.50</span>
+      </div>
+
+      <div class="ingredient-box">
+        <span class="ingredient-name">Coriander</span>
+        <div class="quantity-buttons">
+          <button onclick="removeFromCart('Coriander', 1.5)">-</button>
+          <span class="quantity-display" id="quantity-Coriander">0</span>
+          <button onclick="addToCart('Coriander', 1.5)">+</button>
+        </div>
+        <span class="price-tag">₹1.50</span>
+      </div>
+
+      <div class="ingredient-box">
+        <span class="ingredient-name">Black Pepper</span>
+        <div class="quantity-buttons">
+          <button onclick="removeFromCart('Black Pepper', 1.5)">-</button>
+          <span class="quantity-display" id="quantity-Black Pepper">0</span>
+          <button onclick="addToCart('Black Pepper', 1.5)">+</button>
+        </div>
+        <span class="price-tag">₹1.50</span>
+      </div>
+
+      <div class="ingredient-box">
+        <span class="ingredient-name">Italian Dried Herbs</span>
+        <div class="quantity-buttons">
+          <button onclick="removeFromCart('Italian Dried Herbs', 1.5)">-</button>
+          <span class="quantity-display" id="quantity-Italian Dried Herbs">0</span>
+          <button onclick="addToCart('Italian Dried Herbs', 1.5)">+</button>
+        </div>
+        <span class="price-tag">₹1.50</span>
+      </div>
+
+      <div class="ingredient-box">
+        <span class="ingredient-name">Oil</span>
+        <div class="quantity-buttons">
+          <button onclick="removeFromCart('Oil', 1.5)">-</button>
+          <span class="quantity-display" id="quantity-Oil">0</span>
+          <button onclick="addToCart('Oil', 1.5)">+</button>
+        </div>
+        <span class="price-tag">₹1.50</span>
+      </div>
+
+      <div class="ingredient-box">
+        <span class="ingredient-name">Salt</span>
+        <div class="quantity-buttons">
+          <button onclick="removeFromCart('Salt', 1.5)">-</button>
+          <span class="quantity-display" id="quantity-Salt">0</span>
+          <button onclick="addToCart('Salt', 1.5)">+</button>
+        </div>
+        <span class="price-tag">₹1.50</span>
+      </div>
+
+      <div class="ingredient-box">
+        <span class="ingredient-name">Cornflour</span>
+        <div class="quantity-buttons">
+          <button onclick="removeFromCart('Cornflour', 1.5)">-</button>
+          <span class="quantity-display" id="quantity-Cornflour">0</span>
+          <button onclick="addToCart('Cornflour', 1.5)">+</button>
+        </div>
+        <span class="price-tag">₹1.50</span>
+      </div>
+
+      <div class="ingredient-box">
+        <span class="ingredient-name">Breadcrumbs</span>
+        <div class="quantity-buttons">
+          <button onclick="removeFromCart('Breadcrumbs', 1.5)">-</button>
+          <span class="quantity-display" id="quantity-Breadcrumbs">0</span>
+          <button onclick="addToCart('Breadcrumbs', 1.5)">+</button>
+        </div>
+        <span class="price-tag">₹1.50</span>
+      </div>
+
+    <div class="ingredient-box">
+      <span class="ingredient-name">Cheese</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Cheese', 3)">-</button>
+        <span class="quantity-display" id="quantity-Cheese">0</span>
+        <button onclick="addToCart('Cheese', 3)">+</button>
+      </div>
+      <span class="price-tag">₹3.00</span>
+    </div>
+  </div>
+
+  <div class="cart-info" id="cart-info">Cart: 0 items</div>
+  <div class="cart-total" id="cart-total">Total Price: ₹0.00</div>
+
+  <!-- Cart Count Badge -->
+  <div class="cart-badge">
+    <span>&#128722;</span>
+    <span id="cartCount">0</span>
+  </div>
+
+  <footer>
+    <button class="process-button" onclick="getMakingProcess()">Get Making Process</button>
+  </footer>
+
+  <script>
+    // Cart logic with localStorage persistence and correct element IDs
+    function getCart() {
+      return JSON.parse(localStorage.getItem('vegCart') || '{}');
+    }
+    function saveCart(cart) {
+      localStorage.setItem('vegCart', JSON.stringify(cart));
+    }
+    function addToCart(item, price) {
+      let cart = getCart();
+      cart[item] = (cart[item] || 0) + 1;
+      saveCart(cart);
+      updateCartDisplay();
+      showCartFeedback('Cart updated!');
+    }
+    function removeFromCart(item, price) {
+      let cart = getCart();
+      if (cart[item]) {
+        cart[item]--;
+        if (cart[item] === 0) delete cart[item];
+        saveCart(cart);
+        updateCartDisplay();
+        showCartFeedback('Cart updated!');
+      }
+    }
+    function updateCartDisplay() {
+      let cart = getCart();
+      let total = 0;
+      let items = 0;
+      const prices = {
+        'Sweet Corn': 2,
+        'Potatoes': 1.5,
+        'Green Chillies': 1.5,
+        'Coriander': 1.5,
+        'Black Pepper': 1.5,
+        'Italian Dried Herbs': 1.5,
+        'Oil': 1.5,
+        'Salt': 1.5,
+        'Cornflour': 1.5,
+        'Breadcrumbs': 1.5,
+        'Cheese': 3
+      };
+      for (let item in prices) {
+        let qty = cart[item] || 0;
+        document.getElementById('quantity-' + item).innerText = qty;
+        total += qty * prices[item];
+        items += qty;
+      }
+      document.getElementById('cart-info').innerText = `Cart: ${items} item${items !== 1 ? 's' : ''}`;
+      document.getElementById('cart-total').innerText = `Total Price: ₹${total.toFixed(2)}`;
+    }
+    // Initialize cart display on page load
+    updateCartDisplay();
+
+    function getMakingProcess() {
+      let cart = getCart();
+      const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+      if (totalItems === 0) {
+        showCartFeedback("Your cart is empty! Add some ingredients first.");
+        return;
+      }
+      showCartFeedback("Processing your ingredients. Stay tuned for the making process!");
+      setTimeout(function() {
+        window.location.href = 'makingprocess1v.html';
+      }, 1200);
+    }
+
+    function goBack() {
+      window.location.href = '/dlhome';
+    }
+
+    function showCartFeedback(message) {
+      const feedback = document.getElementById('cartFeedback');
+      document.getElementById('cartFeedbackMsg').textContent = message;
+      feedback.classList.add('show');
+      setTimeout(() => {
+        feedback.classList.remove('show');
+      }, 1200);
+    }
+    function showIngredientsFeedback(message) {
+      const feedback = document.getElementById('ingredientsFeedback');
+      document.getElementById('ingredientsFeedbackMsg').textContent = message;
+      feedback.classList.add('show');
+      setTimeout(() => {
+        feedback.classList.remove('show');
+      }, 1200);
+    }
+
+    // Dynamic cart badge logic for veg
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem('vegCart') || '{}');
+      let count = 0;
+      for (let key in cart) count += cart[key];
+      document.getElementById('cartCount').textContent = count;
+    }
+    updateCartCount();
+    // Optionally, update on storage event
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'vegCart') updateCartCount();
+    });
+  </script>
+
+</body>
+</html>

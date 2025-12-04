@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Making Process - Cloud Kitchen</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      width: 140px;
+      height: auto;
+      margin: 32px auto 12px auto;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(60,200,120,0.18);
+      background: #fff;
+      padding: 8px;
+    }
+
+    .steps-container {
+      flex-grow: 1;
+      width: 90%;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 60px;
+    }
+
+    .step-box {
+      background: rgba(255,255,255,0.92);
+      padding: 24px 20px 20px 20px;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(60,200,120,0.13);
+      font-size: 19px;
+      text-align: left;
+      color: #222;
+      position: relative;
+      transition: box-shadow 0.2s;
+      border-left: 6px solid #43e97b;
+    }
+
+    .step-box:before {
+      content: '🍽️';
+      position: absolute;
+      left: -38px;
+      top: 18px;
+      font-size: 28px;
+      opacity: 0.7;
+    }
+
+    .step-box:nth-child(even):before {
+      content: '🥄';
+      left: -38px;
+      color: #38f9d7;
+    }
+
+    .step-box strong {
+      color: #43e97b;
+    }
+
+    .step-box:hover {
+      box-shadow: 0 12px 32px rgba(60,200,120,0.22);
+    }
+
+    footer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      bottom: 0;
+      background: rgba(255,255,255,0.85);
+      padding: 18px 0 10px 0;
+      box-shadow: 0 -2px 12px rgba(60,200,120,0.08);
+    }
+
+    .back-button {
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      border: none;
+      padding: 15px 36px;
+      border-radius: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(60,200,120,0.18);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(90deg, #38f9d7 0%, #43e97b 100%);
+      box-shadow: 0 8px 32px rgba(60,200,120,0.24);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Logo -->
+  <img src="images/logo.jpg" alt="App Logo" class="logo">
+
+  <!-- Making Process Steps -->
+  <div class="steps-container">
+    <div class="step-box" id="cartIngredientsBox" style="background:#fff;color:#222;font-size:17px;text-align:left;"></div>
+    <div class="step-box">Step 1: Boil the potatoes and sweet corn.</div>
+    <div class="step-box">Step 2: Mash the potatoes and mix them with sweet corn.</div>
+    <div class="step-box">Step 3: Add grated cheese, green chillies, and coriander.</div>
+    <div class="step-box">Step 4: Season with salt, black pepper, and Italian dried herbs.</div>
+    <div class="step-box">Step 5: Shape the mixture into balls and coat them with breadcrumbs.</div>
+    <div class="step-box">Step 6: Prepare a cornflour slurry and dip the balls into it.</div>
+    <div class="step-box">Step 7: Deep fry the balls until golden brown.</div>
+    <div class="step-box">Step 8: Serve hot with your favorite dipping sauce.</div>
+  </div>
+
+  <!-- Go Back Button -->
+  <footer>
+    <button class="back-button" onclick="goBackToIngredients()">Go Back To Ingredients</button>
+  </footer>
+
+  <script>
+    // Dynamic cart ingredients list for veg
+    function renderCartIngredients() {
+      let cart = JSON.parse(localStorage.getItem('vegCart') || '{}');
+      let html = '<b>Your Ingredients:</b><br>';
+      let hasAny = false;
+      for (let key in cart) {
+        if (cart[key] > 0) {
+          html += `${key}: <b>${cart[key]}</b><br>`;
+          hasAny = true;
+        }
+      }
+      if (!hasAny) html += '<i>No ingredients selected. Go back to add some!</i>';
+      var box = document.getElementById('cartIngredientsBox');
+      if (box) box.innerHTML = html;
+    }
+    // Update on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      renderCartIngredients();
+    });
+    // Update if localStorage changes in another tab
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'vegCart') {
+        renderCartIngredients();
+      }
+    });
+    // Also call immediately in case script is at end of body
+    renderCartIngredients();
+    function goBackToIngredients() {
+      window.location.href = 'ingredients1v.html';
+    }
+  </script>
+
+</body>
+</html>

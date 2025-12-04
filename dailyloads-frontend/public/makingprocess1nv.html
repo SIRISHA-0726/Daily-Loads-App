@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Making Process - Cloud Kitchen</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      width: 140px;
+      height: auto;
+      margin: 32px auto 12px auto;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(60,200,120,0.18);
+      background: #fff;
+      padding: 8px;
+    }
+
+    .steps-container {
+      flex-grow: 1;
+      width: 90%;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 60px;
+    }
+
+    .step-box {
+      background: rgba(255,255,255,0.92);
+      padding: 24px 20px 20px 20px;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(60,200,120,0.13);
+      font-size: 19px;
+      text-align: left;
+      color: #222;
+      position: relative;
+      transition: box-shadow 0.2s;
+      border-left: 6px solid #43e97b;
+    }
+
+    .step-box:before {
+      content: '🍽️';
+      position: absolute;
+      left: -38px;
+      top: 18px;
+      font-size: 28px;
+      opacity: 0.7;
+    }
+
+    .step-box:nth-child(even):before {
+      content: '🥄';
+      left: -38px;
+      color: #38f9d7;
+    }
+
+    .step-box strong {
+      color: #43e97b;
+    }
+
+    .step-box:hover {
+      box-shadow: 0 12px 32px rgba(60,200,120,0.22);
+    }
+
+    footer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      bottom: 0;
+      background: rgba(255,255,255,0.85);
+      padding: 18px 0 10px 0;
+      box-shadow: 0 -2px 12px rgba(60,200,120,0.08);
+    }
+
+    .back-button {
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      border: none;
+      padding: 15px 36px;
+      border-radius: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(60,200,120,0.18);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(90deg, #38f9d7 0%, #43e97b 100%);
+      box-shadow: 0 8px 32px rgba(60,200,120,0.24);
+    }
+
+    #cartIngredientsBox {
+      background: linear-gradient(90deg,#e0ffe7 0%,#e0f7fa 100%);
+      color: #222;
+      font-size: 18px;
+      text-align: left;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      padding: 18px 18px 12px 18px;
+      box-shadow: 0 2px 8px rgba(60,200,120,0.10);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Logo -->
+  <img src="images/logo.jpg" alt="App Logo" class="logo">
+
+  <!-- Making Process Steps -->
+  <div class="steps-container">
+    <div class="step-box" id="cartIngredientsBox" style="background:#fff;color:#222;font-size:17px;text-align:left;"></div>
+    <div class="step-box">Step 1: Prepare the Kheema:
+
+        Heat oil in a pan and sauté finely chopped onions until they are soft and translucent.
+        Add minced garlic and ginger, followed by chopped green chilies, and sauté until fragrant.</div>
+    <div class="step-box">Step 2: Cook the Chicken:
+
+        Add ground chicken (kheema) to the pan and cook until the meat turns white and is no longer pink, breaking it up with a spoon as it cook</div>
+    <div class="step-box">Step 3: Add Tomatoes and Spices:
+
+        Incorporate chopped tomatoes and cook until they soften.
+        Season with coriander powder, cumin powder, turmeric powder, garam masala, and salt. Mix well and allow the kheema to cook until the flavors meld.</div>
+    <div class="step-box">Step 4: Final Touches:
+
+        Stir in chopped fresh coriander leaves and adjust seasoning as needed.
+        Optionally, add a splash of lemon juice for brightness.</div>
+    <div class="step-box">Step 5: Shape the mixture into balls and coat them with breadcrumbs.</div>
+    <div class="step-box">Step 6: Prepare the Sliders:
+
+        Slice slider buns in half and toast them lightly with butter in a separate pan until golden brown.
+        Place a generous spoonful of the kheema mixture on the bottom half of each bun. Add cheese slices if desired.</div>
+    <div class="step-box">Step 7: Assemble and Serve:
+
+        Cover with the top half of the bun and serve hot, accompanied by sauces like mint chutney or mayonnaise..</div>
+    <div class="step-box">Step 8: Enjoy!
+
+        These sliders can be served as appetizers or snacks at gatherings.</div>
+  </div>
+
+  <!-- Go Back Button -->
+  <footer>
+    <button class="back-button" onclick="goBackToIngredients()">Go Back To Ingredients</button>
+  </footer>
+
+  <script>
+    // Dynamic cart badge logic for non-veg
+    function updateCartCountAndTotal() {
+      let cart = JSON.parse(localStorage.getItem('nonvegCart') || '{}');
+      let count = 0;
+      let total = 0;
+      const prices = {
+        'Chicken 500g': 2,
+        'Onions': 1.5,
+        'Green Chillies': 1.5,
+        'Tomatoes': 1.5,
+        'Ginger Garlic Paste': 1.5,
+        'Turmeric Powder': 1.5,
+        'Red Chilli Powder': 1.5,
+        'Coriander Powder': 1.5,
+        'Garam Masala': 1.5,
+        'Cumin Seeds': 1.5,
+        'Coriander Leaves': 1.5,
+        'Oil': 1.5,
+        'Salt': 1.5,
+        'Lemons': 1.5,
+        'Pav Buns': 1.5,
+        'Cheese Slices': 3
+      };
+      for (let key in cart) {
+        count += cart[key];
+        if (prices[key]) total += cart[key] * prices[key];
+      }
+      var cartCountElem = document.getElementById('cartCount');
+      var cartTotalElem = document.getElementById('cartTotal');
+      if (cartCountElem) cartCountElem.textContent = count;
+      if (cartTotalElem) cartTotalElem.textContent = count > 0 ? `₹${total.toFixed(2)}` : '';
+      // Show message if cart is empty
+      if (count === 0) showCartFeedback('Your cart is empty! Go back to add ingredients.');
+    }
+    // Show feedback message
+    function showCartFeedback(message) {
+      var feedback = document.getElementById('cartFeedback');
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.style.display = 'block';
+      setTimeout(function() {
+        feedback.style.display = 'none';
+      }, 1500);
+    }
+    // Render cart ingredients
+    function renderCartIngredients() {
+      let cart = JSON.parse(localStorage.getItem('nonvegCart') || '{}');
+      let html = '<b>Your Ingredients:</b><br>';
+      let hasAny = false;
+      for (let key in cart) {
+        if (cart[key] > 0) {
+          html += `${key}: <b>${cart[key]}</b><br>`;
+          hasAny = true;
+        }
+      }
+      if (!hasAny) html += '<i>No ingredients selected. Go back to add some!</i>';
+      var box = document.getElementById('cartIngredientsBox');
+      if (box) box.innerHTML = html;
+    }
+    // Update on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCountAndTotal();
+      renderCartIngredients();
+    });
+    // Update if localStorage changes in another tab
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'nonvegCart') {
+        updateCartCountAndTotal();
+        renderCartIngredients();
+      }
+    });
+    // Also call immediately in case script is at end of body
+    updateCartCountAndTotal();
+    renderCartIngredients();
+    // Correct back button logic
+    function goBackToIngredients() {
+      window.location.href = 'ingredients1nv.html';
+    }
+  </script>
+
+</body>
+</html>

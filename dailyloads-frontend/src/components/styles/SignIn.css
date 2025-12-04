@@ -1,0 +1,107 @@
+/* Outer body styling */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: #1a1a1a; /* Darker background for better contrast */
+}
+
+/* Logo container styling */
+.logo-container {
+    position: absolute;
+    top: 20px; /* Adjusted positioning */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo-container img {
+    max-width: 250px; /* Slightly reduced size for better fit */
+    height: auto;
+}
+
+/* Form container styling */
+.container {
+    background-color: rgba(255, 255, 255, 0.14); /* Slightly more transparent */
+    padding: 35px; /* Reduced padding */
+    border-radius: 20px; /* Reduced border radius for a more compact look */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); /* Darker shadow for more depth */
+    width: 280px; /* Slightly narrower */
+}
+
+/* Heading styling */
+h2 {
+    margin-top: -5px;
+    text-align: center;
+    color: #100202; /* Light color for better readability */
+}
+
+label{
+    text-align: left;
+    margin-left: 20px;
+}
+
+
+/* Form group styling */
+.form-group {
+    margin-bottom: 15px; /* Slightly reduced margin */
+}
+
+/* Label styling */
+.form-group label {
+    display: block; /* Ensures label is above the input */
+    margin-bottom: 5px;
+    font-size: 14px; /* Smaller font size */
+    color:white; 
+}
+
+/* Input field styling */
+.form-group input {
+    height: 15px;
+    width: 20px;
+    border-radius: 9px;
+    outline: none;
+    border: 2px solid hsl(227, 94%, 26%);
+}
+
+
+/* Button styling */
+.form-group button {
+    width: 100%; /* Full width for the button */
+    padding: 10px;
+    border: none;
+    border-radius: 15px;
+    background-color: #444; /* Slightly lighter button color */
+    color: #f0f0f0;
+    font-size: 14px; /* Reduced font size */
+    cursor: pointer;
+}
+
+.form-group button:hover {
+    background-color: #555; /* Lighter hover effect */
+}
+
+/* Toggle link styling */
+.toggle-link {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 16px; /* Reduced font size */
+    color: #f0f0f0; /* Light color for the link */
+}
+
+.toggle-link a {
+    font-size: 16px;
+    color: #ffcc00; /* Bright color for the toggle link */
+}
+
+#signin-error-message {
+    color: red; /* Error message styling */
+    display: none;
+    font-size: 12px; /* Reduced font size */
+    text-align: center;
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Making Process - Cloud Kitchen (Vegan)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .logo {
+      width: 140px;
+      height: auto;
+      margin: 32px auto 12px auto;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(60,200,120,0.18);
+      background: #fff;
+      padding: 8px;
+    }
+    .steps-container {
+      flex-grow: 1;
+      width: 90%;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 60px;
+    }
+    .step-box {
+      background: rgba(255,255,255,0.92);
+      padding: 24px 20px 20px 20px;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(60,200,120,0.13);
+      font-size: 19px;
+      text-align: left;
+      color: #222;
+      position: relative;
+      transition: box-shadow 0.2s;
+      border-left: 6px solid #43e97b;
+    }
+    .step-box:before {
+      content: '🍽️';
+      position: absolute;
+      left: -38px;
+      top: 18px;
+      font-size: 28px;
+      opacity: 0.7;
+    }
+    .step-box:nth-child(even):before {
+      content: '🥄';
+      left: -38px;
+      color: #38f9d7;
+    }
+    .step-box strong {
+      color: #43e97b;
+    }
+    .step-box:hover {
+      box-shadow: 0 12px 32px rgba(60,200,120,0.22);
+    }
+    footer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      bottom: 0;
+      background: rgba(255,255,255,0.85);
+      padding: 18px 0 10px 0;
+      box-shadow: 0 -2px 12px rgba(60,200,120,0.08);
+    }
+    .back-button {
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      border: none;
+      padding: 15px 36px;
+      border-radius: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(60,200,120,0.18);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .back-button:hover {
+      background: linear-gradient(90deg, #38f9d7 0%, #43e97b 100%);
+      box-shadow: 0 8px 32px rgba(60,200,120,0.24);
+    }
+  </style>
+</head>
+<body>
+  <img src="images/logo.jpg" alt="App Logo" class="logo">
+  <div class="steps-container">
+    <div class="step-box" id="cartIngredientsBox" style="background:#fff;color:#222;font-size:17px;text-align:left;"></div>
+    <div class="step-box">Step 1: Prepare the tofu and chickpeas: Press tofu to remove excess water, then cut into cubes. Rinse and drain chickpeas.</div>
+    <div class="step-box">Step 2: Sauté aromatics: Heat oil in a pan, add chopped onions, garlic, and ginger. Sauté until golden.</div>
+    <div class="step-box">Step 3: Add vegetables: Add bell peppers, spinach, and tomatoes. Cook until softened.</div>
+    <div class="step-box">Step 4: Add tofu and chickpeas: Stir in tofu cubes and chickpeas. Season with salt, pepper, and spices of choice.</div>
+    <div class="step-box">Step 5: Add coconut milk and cashew cream: Pour in coconut milk and cashew cream. Simmer until thickened.</div>
+    <div class="step-box">Step 6: Finish with nutritional yeast: Stir in nutritional yeast for a cheesy flavor. Adjust seasoning.</div>
+    <div class="step-box">Step 7: Serve: Garnish with fresh herbs and serve hot with rice or bread.</div>
+    <div class="step-box">Step 8: Enjoy your vegan meal!</div>
+  </div>
+  <footer>
+    <button class="back-button" onclick="goBackToIngredients()">Go Back To Ingredients</button>
+  </footer>
+  <script>
+    // Dynamic cart badge logic for vegan
+    function updateCartCountAndTotal() {
+      let cart = JSON.parse(localStorage.getItem('veganCart') || '{}');
+      let count = 0;
+      let total = 0;
+      const prices = {
+        'Tofu': 3,
+        'Chickpeas': 2,
+        'Onions': 1.5,
+        'Garlic': 1.5,
+        'Ginger': 1.5,
+        'Bell Peppers': 2,
+        'Spinach': 2,
+        'Tomatoes': 1.5,
+        'Salt': 1.5,
+        'Pepper': 1.5,
+        'Spices': 1.5,
+        'Coconut Milk': 2.5,
+        'Cashew Cream': 2.5,
+        'Nutritional Yeast': 2.5,
+        'Oil': 1.5
+      };
+      for (let key in cart) {
+        count += cart[key];
+        if (prices[key]) total += cart[key] * prices[key];
+      }
+      var cartCountElem = document.getElementById('cartCount');
+      if (cartCountElem) cartCountElem.textContent = count;
+      // Show message if cart is empty
+      if (count === 0) showCartFeedback('Your cart is empty! Go back to add ingredients.');
+    }
+    // Show feedback message
+    function showCartFeedback(message) {
+      // No feedback box in this page, so skip
+    }
+    // Render cart ingredients
+    function renderCartIngredients() {
+      let cart = JSON.parse(localStorage.getItem('veganCart') || '{}');
+      let html = '<b>Your Ingredients:</b><br>';
+      let hasAny = false;
+      for (let key in cart) {
+        if (cart[key] > 0) {
+          html += `${key}: <b>${cart[key]}</b><br>`;
+          hasAny = true;
+        }
+      }
+      if (!hasAny) html += '<i>No ingredients selected. Go back to add some!</i>';
+      var box = document.getElementById('cartIngredientsBox');
+      if (box) box.innerHTML = html;
+    }
+    // Update on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCountAndTotal();
+      renderCartIngredients();
+    });
+    // Update if localStorage changes in another tab
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'veganCart') {
+        updateCartCountAndTotal();
+        renderCartIngredients();
+      }
+    });
+    // Also call immediately in case script is at end of body
+    updateCartCountAndTotal();
+    renderCartIngredients();
+    function goBackToIngredients() {
+      window.location.href = 'ingredients1vegan.html';
+    }
+  </script>
+</body>
+</html>

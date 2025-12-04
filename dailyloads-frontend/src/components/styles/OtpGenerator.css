@@ -1,0 +1,105 @@
+/* Outer container styling */
+.otp-container {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    margin: 0;
+    padding: 20px;
+    background-color: #504e4e; /* Dark background for better contrast */
+    border-radius: 20px;
+}
+
+/* Header icon styling */
+header {
+    margin-bottom: 30px;
+    color: #f0f0f0; /* Light color */
+}
+
+/* Heading styling */
+h4 {
+    color: rgb(17, 3, 3);
+    margin-bottom: 20px; /* Spacing below heading */
+    font-size: 25px; /* Adjust size of the icon */
+
+}
+
+/* Form styling */
+#otp-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Input field styling */
+.input-field {
+    display: flex;
+    gap: 10px; /* Space between input fields */
+    margin-bottom: 20px; /* Space below input fields */
+}
+
+.input-field input {
+    width: 50px; /* Fixed width for each input */
+    height: 50px; /* Fixed height for better visibility */
+    border: 2px solid hsl(227, 94%, 26%);
+    border-radius: 10px;
+    text-align: center; /* Center text in input */
+    font-size: 24px; /* Larger font for better readability */
+    background-color: #fff; /* White background for input */
+}
+
+.input-field input:disabled {
+    background-color: #e0e0e0; /* Light grey for disabled inputs */
+}
+
+/* Button styling */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: hsl(227, 94%, 26%);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: hsl(227, 55%, 27%); /* Darker shade on hover */
+}
+
+/* Active button styling */
+button.active {
+    background-color: hsl(120, 100%, 30%); /* Green for active */
+}
+
+/* Resend section styling */
+#resend {
+    margin-top: 15px; /* Space above resend section */
+    color: white; /* Text color */
+}
+
+/* Resend button styling */
+#resend-btn {
+    background: none;
+    border: none;
+    color: hsl(226, 63%, 71%);
+    cursor: pointer;
+    text-decoration: underline; /* Underlined for emphasis */
+}
+
+#resend-btn:disabled {
+    color: grey; /* Grey color for disabled resend button */
+}
+
+#resend-btn:hover {
+    color: hsl(227, 38%, 74%); /* Darker shade on hover */
+}
+
+/* Timer styling */
+.time {
+    margin-left: 5px; /* Space between text and timer */
+    color: red; /* Red for emphasis */
+}

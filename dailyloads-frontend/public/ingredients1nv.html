@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingredients - Cloud Kitchen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #000;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .logo {
+      margin-top: 20px;
+      width: 150px;
+      height: auto;
+    }
+
+    .ingredients-container {
+      margin-top: 40px;
+      width: 80%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .ingredient-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(39, 187, 83, 0.3);
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .ingredient-name {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .quantity-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quantity-buttons button {
+      background-color: #4caf50;
+      color: black;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .quantity-buttons button:hover {
+      background-color: #45a049;
+    }
+
+    .quantity-display {
+      font-weight: bold;
+      width: 30px;
+      text-align: center;
+    }
+
+    .price-tag {
+      font-size: 16px;
+      margin-top: 5px;
+      font-weight: bold;
+      color: #f39c12;
+    }
+
+    .cart-info {
+      margin: 20px 0;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .cart-total {
+      margin: 10px 0;
+      font-size: 20px;
+      color: #4caf50;
+    }
+
+    .process-button {
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      margin: 20px 0;
+      align-self: center;
+    }
+
+    .process-button:hover {
+      background-color: #09e034;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px 0;
+    }
+
+    /* Back Button Styles */
+    .back-button {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 1000;
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 20px;
+      padding: 12px 28px;
+      box-shadow: 0 4px 16px rgba(60,200,120,0.18);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(60,200,120,0.24);
+    }
+
+    /* Cart Badge Styles */
+    .cart-badge {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 1000;
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #222;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 20px;
+      box-shadow: 0 4px 16px rgba(60,200,120,0.18);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-badge span {
+      font-size: 24px;
+    }
+
+    /* Feedback Styles */
+    .cart-feedback, .ingredients-feedback {
+      position: fixed;
+      right: 24px;
+      background-color: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      display: none;
+      align-items: center;
+      z-index: 1100;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .cart-feedback.show, .ingredients-feedback.show {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cart-feedback { top: 80px; }
+    .ingredients-feedback { top: 130px; }
+
+    .cart-feedback .icon, .ingredients-feedback .icon {
+      margin-right: 10px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Button -->
+  <button class="back-button" onclick="goBack()">
+    &#8592; Back
+  </button>
+
+  <!-- Cart Badge -->
+  <div class="cart-badge">
+    <span>&#128722;</span>
+    <span id="cartCount">0</span>
+  </div>
+
+  <!-- Feedback Messages -->
+  <div class="cart-feedback" id="cartFeedback">
+    <span class="icon">&#128722;</span>
+    <span id="cartFeedbackMsg"></span>
+  </div>
+  <div class="ingredients-feedback" id="ingredientsFeedback">
+    <span class="icon">&#129367;</span>
+    <span id="ingredientsFeedbackMsg"></span>
+  </div>
+
+  <img src="images/logo.jpg" alt="App Logo" class="logo">
+
+  <div class="ingredients-container">
+    <!-- All Pasta Ingredients -->
+    <div class="ingredient-box"><span class="ingredient-name">Pasta 200g</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Pasta 200g', 2)">-</button>
+        <span class="quantity-display" id="quantity-Pasta 200g">0</span>
+        <button onclick="addToCart('Pasta 200g', 2)">+</button>
+      </div>
+      <span class="price-tag">₹2.00</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Olive Oil 2 tbsp</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Olive Oil', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Olive Oil">0</span>
+        <button onclick="addToCart('Olive Oil', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Garlic 3 cloves</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Garlic', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Garlic">0</span>
+        <button onclick="addToCart('Garlic', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Onion 1 medium</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Onion', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Onion">0</span>
+        <button onclick="addToCart('Onion', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Tomatoes 2 large</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Tomatoes', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Tomatoes">0</span>
+        <button onclick="addToCart('Tomatoes', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Tomato Sauce 1/2 cup</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Tomato Sauce', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Tomato Sauce">0</span>
+        <button onclick="addToCart('Tomato Sauce', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Chili Flakes 1/2 tsp</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Chili Flakes', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Chili Flakes">0</span>
+        <button onclick="addToCart('Chili Flakes', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Oregano 1 tsp</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Oregano', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Oregano">0</span>
+        <button onclick="addToCart('Oregano', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Basil 1 tsp</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Basil', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Basil">0</span>
+        <button onclick="addToCart('Basil', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Salt</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Salt', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Salt">0</span>
+        <button onclick="addToCart('Salt', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Black Pepper 1/2 tsp</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Black Pepper', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Black Pepper">0</span>
+        <button onclick="addToCart('Black Pepper', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Cheese 1/2 cup</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Cheese', 3)">-</button>
+        <span class="quantity-display" id="quantity-Cheese">0</span>
+        <button onclick="addToCart('Cheese', 3)">+</button>
+      </div>
+      <span class="price-tag">₹3.00</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Mixed Vegetables 1/2 cup</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Mixed Vegetables', 2)">-</button>
+        <span class="quantity-display" id="quantity-Mixed Vegetables">0</span>
+        <button onclick="addToCart('Mixed Vegetables', 2)">+</button>
+      </div>
+      <span class="price-tag">₹2.00</span>
+    </div>
+
+    <div class="ingredient-box"><span class="ingredient-name">Fresh Basil (garnish)</span>
+      <div class="quantity-buttons">
+        <button onclick="removeFromCart('Fresh Basil', 1.5)">-</button>
+        <span class="quantity-display" id="quantity-Fresh Basil">0</span>
+        <button onclick="addToCart('Fresh Basil', 1.5)">+</button>
+      </div>
+      <span class="price-tag">₹1.50</span>
+    </div>
+  </div>
+
+  <div class="cart-info" id="cart-info">Cart: 0 items</div>
+  <div class="cart-total" id="cart-total">Total Price: ₹0.00</div>
+
+  <footer>
+    <button class="process-button" onclick="getMakingProcess()">Get Making Process</button>
+  </footer>
+
+  <!-- Feedback Message -->
+  <div id="cartFeedback" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1100;background:linear-gradient(90deg,#43e97b 0%,#38f9d7 100%);color:#222;padding:14px 36px;border-radius:50px;font-size:20px;box-shadow:0 6px 24px rgba(60,200,120,0.24);font-weight:bold;transition:opacity 0.3s,transform 0.3s;opacity:0;"></div>
+
+  <script>
+    function getCart() {
+      return JSON.parse(localStorage.getItem('pastaCart') || '{}');
+    }
+    function saveCart(cart) {
+      localStorage.setItem('pastaCart', JSON.stringify(cart));
+    }
+
+    function updateCartDisplayAndCount() {
+      let cart = getCart();
+      let total = 0;
+      let items = 0;
+      const prices = {
+        'Pasta 200g': 2,
+        'Olive Oil': 1.5,
+        'Garlic': 1.5,
+        'Onion': 1.5,
+        'Tomatoes': 1.5,
+        'Tomato Sauce': 1.5,
+        'Chili Flakes': 1.5,
+        'Oregano': 1.5,
+        'Basil': 1.5,
+        'Salt': 1.5,
+        'Black Pepper': 1.5,
+        'Cheese': 3,
+        'Mixed Vegetables': 2,
+        'Fresh Basil': 1.5
+      };
+      for (let item in prices) {
+        let qty = cart[item] || 0;
+        if (document.getElementById('quantity-' + item)) {
+          document.getElementById('quantity-' + item).innerText = qty;
+        }
+        total += qty * prices[item];
+        items += qty;
+      }
+      document.getElementById('cart-info').innerText = `Cart: ${items} item${items !== 1 ? 's' : ''}`;
+      document.getElementById('cart-total').innerText = `Total Price: ₹${total.toFixed(2)}`;
+      document.getElementById('cartCount').textContent = items;
+    }
+
+    function showCartFeedback(message) {
+      const feedback = document.getElementById('cartFeedback');
+      feedback.textContent = message;
+      feedback.style.display = 'block';
+      feedback.style.opacity = '1';
+      feedback.style.transform = 'translateX(-50%) scale(1.08)';
+      setTimeout(() => {
+        feedback.style.opacity = '0';
+        feedback.style.transform = 'translateX(-50%) scale(1)';
+      }, 1200);
+      setTimeout(() => {
+        feedback.style.display = 'none';
+      }, 1500);
+    }
+
+    function showIngredientsFeedback(message) {
+      const feedback = document.getElementById('ingredientsFeedback');
+      document.getElementById('ingredientsFeedbackMsg').textContent = message;
+      feedback.classList.add('show');
+      setTimeout(() => feedback.classList.remove('show'), 1200);
+    }
+
+    function addToCart(item, price) {
+      let cart = getCart();
+      cart[item] = (cart[item] || 0) + 1;
+      saveCart(cart);
+      updateCartDisplayAndCount();
+      showCartFeedback("Cart updated!");
+      showIngredientsFeedback(`${item} added!`);
+    }
+
+    function removeFromCart(item, price) {
+      let cart = getCart();
+      if (cart[item]) {
+        cart[item]--;
+        if (cart[item] === 0) delete cart[item];
+        saveCart(cart);
+        updateCartDisplayAndCount();
+        showCartFeedback("Cart updated!");
+        showIngredientsFeedback(`${item} removed!`);
+      }
+    }
+
+    function getMakingProcess() {
+      let cart = getCart();
+      const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+      if (totalItems === 0) {
+        showCartFeedback("🚫 Your cart is empty! Add some ingredients first.");
+        return;
+      }
+      showCartFeedback("✨ Processing your order... Get ready for deliciousness! ✨");
+      setTimeout(() => {
+        window.location.href = 'makingprocess1nv.html';
+      }, 1400);
+    }
+
+    function goBack() {
+      window.location.href = '/dlhome';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateCartDisplayAndCount);
+  </script>
+</body>
+</html>

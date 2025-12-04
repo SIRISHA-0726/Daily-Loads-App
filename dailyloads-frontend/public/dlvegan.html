@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery App - Menu</title>
+    <style>
+        body {           
+            font-family: Arial, sans-serif;
+            background-color: #101010;
+            margin: 0;
+            padding: 0;
+        }
+
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #070707;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header img {
+            max-width: 300px; /* Adjust the size as needed */
+            height: auto;
+        }
+
+        .menu {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu h1 {
+            text-align: center;
+            color: #060606;
+        }
+
+        .category {
+            margin-bottom: 40px;
+        }
+
+        .category h2 {
+            color: #060606;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .items-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .food-item {
+            background-color: rgba(255, 106, 0, 0.215);
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(121, 110, 110, 0.2);
+            width: 200px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .food-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .food-item h3 {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #101010;
+        }
+
+        .food-item p {
+            margin: 0;
+            color: #070707;
+        }
+
+        .food-item button {
+            background-color: #101b27;
+            color: #f7f0f0;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .food-item button:hover {
+            background-color: #030608;
+        }
+
+        .food-item .ingredients-btn {
+            background-color: #eb9c0b;
+        }
+
+        .food-item .ingredients-btn:hover {
+            background-color: #eb9c0b;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #101010;
+            margin-top: 5px;
+        }
+        
+
+        /* Feedback and Animation Styles */
+        .cart-feedback, .ingredients-feedback {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+            color: #222;
+            padding: 20px 40px;
+            border-radius: 32px;
+            font-size: 24px;
+            font-weight: 700;
+            box-shadow: 0 8px 32px rgba(60,200,120,0.25);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2000;
+            transform: translateY(-40px) scale(0.95) rotate(-2deg);
+            transition: opacity 0.5s cubic-bezier(.4,2,.6,1), transform 0.5s cubic-bezier(.4,2,.6,1);
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(60,200,120,0.10);
+        }
+        .cart-feedback.show, .ingredients-feedback.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1.08) rotate(0deg);
+        }
+        .cart-feedback .icon, .ingredients-feedback .icon {
+            margin-right: 16px;
+            font-size: 28px;
+            vertical-align: middle;
+            display: inline-block;
+            animation: pop 0.7s cubic-bezier(.4,2,.6,1);
+        }
+        @keyframes pop {
+            0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+            60% { transform: scale(1.2) rotate(8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <button onclick="goBack()" style="position: fixed; top: 24px; left: 24px; z-index: 1000; background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%); color: #222; border: none; border-radius: 50px; font-weight: bold; font-size: 20px; padding: 12px 28px; box-shadow: 0 4px 16px rgba(60,200,120,0.18); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
+        &#8592; Back
+    </button>
+    <div class="cart-feedback" id="cartFeedback"><span class="icon">✅</span> <span style="font-size:22px;">Yay!</span> Item added to cart! <span style="font-size:18px;">🎉</span></div>
+    <div class="ingredients-feedback" id="ingredientsFeedback"><span class="icon">&#129367;</span>Viewing ingredients... Redirecting...</div>
+    <header>
+        <img src="images/logo.jpg" alt="Food Delivery Logo">
+    </header>
+
+    <div class="menu">
+        <h1>[ V ] [ E ] [ G ] [ A ] [ N ]</h1>
+
+        <div class="category">
+            <h2>we are LIMITED</h2>
+            <div class="items-container">
+                <div class="food-item">
+                    <img src="images/vegan1.jpg" alt="Cheese Corn Balls">
+                    <h3>Lentil Bolognese</h3>
+                    <p>This 10-ingredient Lentil Bolognese is what comfort food dreams are made of.</p>
+                    <button>Add to Cart</button>
+                    <p class="price">₹250</p> <!-- Price Tag -->
+                    <a href="ingredients1vegan.html"><button class="ingredients-btn">Ingredients</button></a>
+                </div>
+                <div class="food-item">
+                    <img src="images/vegan2.jpg" alt="Veg Spring Rolls">
+                    <h3>Butternut Squash Risotto</h3>
+                    <p>This butternut squash risotto recipe celebrates fall with tender butternut squash.</p>
+                    <button>Add to Cart</button>
+                    <p class="price">₹300</p> <!-- Price Tag -->
+                    <a href="ingredients1vegan.html"><button class="ingredients-btn">Ingredients</button></a>
+                </div>
+                <div class="food-item">
+                    <img src="images/vegan3.jpg" alt="Butter Garlic Mushrooms">
+                    <h3>BBQ Tofu Sandwich</h3>
+                    <p>Crispy BBQ Tofu Sandwich topped with cool, creamy cilantro cabbage slaw.</p>
+                    <button>Add to Cart</button>
+                    <p class="price">₹280</p> <!-- Price Tag -->
+                    <a href="ingredients1vegan.html"><button class="ingredients-btn">Ingredients</button></a>
+                </div>
+                <div class="food-item">
+                    <img src="images/vegan4.jpg" alt="Vegetable Lasagna">
+                    <h3>Cabbage Stir Fry</h3>
+                    <p>This Asian Cabbage Stir Fry is cooked on high heat with simple flavoring ingredients.</p>
+                    <button>Add to Cart</button>
+                    <p class="price">₹220</p> <!-- Price Tag -->
+                    <a href="ingredients1vegan.html"><button class="ingredients-btn">Ingredients</button></a>
+                </div>
+                <div class="food-item">
+                    <img src="images/vegan5.jpg" alt="Toma-Cado Bruschetta">
+                    <h3>Coconut Millet Bowl with Kabocha Squash</h3>
+                    <p>A vegan, plant-based meal, full of vibrant flavor and spice.</p>
+                    <button>Add to Cart</button>
+                    <p class="price">₹350</p> <!-- Price Tag -->
+                    <a href="ingredients1vegan.html"><button class="ingredients-btn">Ingredients</button></a>
+                </div>
+                <div class="food-item">
+                    <img src="images/vegan6.jpg" alt="Paneer Satay">
+                    <h3>Vegan Ramen Bowl</h3>
+                    <p>10-ingredient vegan ramen made with 1-pot mushroom broth, crispy tofu, and miso-roasted vegetables.</p>
+                    <button>Add to Cart</button>
+                    <p class="price">₹400</p> <!-- Price Tag -->
+                    <a href="ingredients1vegan.html"><button class="ingredients-btn">Ingredients</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for feedback and back button functionality
+        function showFeedback(type) {
+            const feedbackElement = document.getElementById(type === 'cart' ? 'cartFeedback' : 'ingredientsFeedback');
+            feedbackElement.classList.add('show');
+            setTimeout(() => {
+                feedbackElement.classList.remove('show');
+            }, 3000);
+        }
+
+
+        document.querySelectorAll('.food-item button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.classList.contains('ingredients-btn')) {
+                    showIngredientsFeedback();
+                } else {
+                    // Add to localStorage (veganCart)
+                    const foodItem = this.closest('.food-item');
+                    const name = foodItem.querySelector('h3').innerText;
+                    const priceText = foodItem.querySelector('.price').innerText;
+                    const price = parseFloat(priceText.replace(/[^\d.]/g, ''));
+                    let cart = {};
+                    try {
+                        cart = JSON.parse(localStorage.getItem('veganCart')) || {};
+                    } catch {}
+                    if (cart[name]) {
+                        cart[name].quantity += 1;
+                    } else {
+                        cart[name] = { quantity: 1, price };
+                    }
+                    localStorage.setItem('veganCart', JSON.stringify(cart));
+                    showCartFeedback();
+                }
+            });
+        });
+
+        function showIngredientsFeedback(message) {
+            var feedback = document.getElementById('ingredientsFeedback');
+            if (!feedback) return;
+            feedback.style.display = 'block';
+            feedback.innerHTML = '<span class="icon">&#129367;</span>' + message;
+            feedback.classList.add('show');
+            setTimeout(function() {
+                feedback.classList.remove('show');
+                feedback.style.display = 'none';
+            }, 1200);
+        }
+
+        document.querySelectorAll('.ingredients-btn').forEach(function(btn) {
+            btn.onclick = function(e) {
+                e.preventDefault();
+                showIngredientsFeedback('Viewing ingredients...');
+                var href = btn.closest('a') ? btn.closest('a').getAttribute('href') : btn.getAttribute('data-href');
+                setTimeout(function() {
+                    window.location.href = href;
+                }, 1200);
+            };
+        });
+
+        function showCartFeedback() {
+            const feedback = document.getElementById('cartFeedback');
+            feedback.classList.add('show');
+            setTimeout(() => {
+                feedback.classList.remove('show');
+                window.location.href = '/dlcart';
+            }, 1200);
+        }
+        function showIngredientsFeedback() {
+            const feedback = document.getElementById('ingredientsFeedback');
+            feedback.style.display = 'block';
+            feedback.classList.add('show');
+            setTimeout(() => {
+                feedback.classList.remove('show');
+                feedback.style.display = 'none';
+                window.location.href = '/dlcart';
+            }, 1200);
+        }
+        function redirectToPage2() {
+            window.location.href = 'ingredients1v.html'; // (not used, but kept for reference)
+        }
+        function goBack() {
+            window.location.href = '/dlhome';
+        }
+    </script>
+</script>
+
+        <button 
+            onclick="window.location.href='/dlcart'" 
+            style="
+                position: fixed;
+                bottom: 32px;
+                right: 32px;
+                background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+                color: #fff;
+                border: none;
+                border-radius: 12px;
+                padding: 16px 32px;
+                font-size: 1.1rem;
+                font-weight: bold;
+                box-shadow: 0 2px 12px rgba(67,233,123,0.18);
+                cursor: pointer;
+                z-index: 1000;">
+            Go to Cart
+        </button>
+</body>
+</html>
